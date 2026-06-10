@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  @apply bg-bg text-gray-200 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-accent/40 text-white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-accent/40 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent/60;
+}
+
+@layer components {
+  .section-pad {
+    @apply max-w-6xl mx-auto px-5 sm:px-8 py-20 md:py-28;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-white mb-3;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent via-purple-400 to-accent2 bg-clip-text text-transparent;
+  }
+  .card-base {
+    @apply bg-card border border-white/5 rounded-2xl transition-all duration-300;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
