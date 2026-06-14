@@ -4,16 +4,15 @@ import About from './components/About'
 import Skills from './components/Skills'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
-import Education from './components/Education'
+import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import useReveal from './useReveal'
+import ScrollProgress from './components/ScrollProgress'
 
 export default function App() {
-  useReveal()
-
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-gray-950">
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />
@@ -21,7 +20,7 @@ export default function App() {
         <Skills />
         <Experience />
         <Projects />
-        <Education />
+        <Services />
         <Contact />
       </main>
       <Footer />

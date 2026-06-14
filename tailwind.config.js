@@ -3,14 +3,6 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
-      colors: {
-        bg: '#0a0a0f',
-        surface: '#12121a',
-        card: '#15151f',
-        accent: '#6c63ff',
-        accent2: '#00e0c6',
-        muted: '#9a9ab0',
-      },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
@@ -18,11 +10,12 @@ export default {
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-12px)' },
+          '50%': { transform: 'translateY(-16px)' },
         },
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(24px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
+        blob: {
+          '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+          '33%': { transform: 'translate(30px, -40px) scale(1.1)' },
+          '66%': { transform: 'translate(-20px, 20px) scale(0.95)' },
         },
         gradient: {
           '0%, 100%': { backgroundPosition: '0% 50%' },
@@ -31,8 +24,8 @@ export default {
       },
       animation: {
         float: 'float 6s ease-in-out infinite',
-        fadeUp: 'fadeUp 0.7s ease forwards',
-        gradient: 'gradient 8s ease infinite',
+        blob: 'blob 12s ease-in-out infinite',
+        gradient: 'gradient 6s ease infinite',
       },
     },
   },

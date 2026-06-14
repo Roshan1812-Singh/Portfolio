@@ -1,35 +1,68 @@
-import { skills } from '../data'
+import { useRef } from 'react'
+import { motion, useInView } from 'framer-motion'
+import { skills, techStack } from '../data'
 
 export default function Skills() {
-  return (
-    <section id="skills" className="section-pad">
-      <div className="reveal">
-        <p className="font-mono text-accent2 mb-2">02. Skills</p>
-        <h2 className="section-title">Technologies I work with</h2>
-        <p className="text-muted max-w-2xl">
-          A toolkit focused on building fast, accessible, and maintainable interfaces.
-        </p>
-      </div>
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-100px' })
 
-      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {skills.map((group) => (
-          <div key={group.category} className="card-base p-6 reveal hover:border-accent/40 hover:-translate-y-1">
-            <h3 className="text-white font-semibold mb-4 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-accent2" />
-              {group.category}
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <span
-                  key={item}
-                  className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/5 text-sm text-gray-300 hover:text-white hover:border-accent/40 transition"
-                >
-                  {item}
-                </span>
-              ))}
+  return (
+    <section id="skills" ref={ref} className="relative py-24 bg-gray-900/30">
+      <div className="section-pad">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-14"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold text-white">
+            Skills & <span className="gradient-text">Technologies</span>
+          </h2>
+          <div className="mx-auto mt-3 h-1 w-20 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {skills.map((group, gi) => (
+            <div
+              key={group.category}
+              className="bg-gray-900/50 border border-gray-800 rounded-2xl p-7 hover:border-blue-500/50 transition-all duration-300"
+            >
+              <h3 className="text-2xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                {group.category}
+              </h3>
+              <div className="space-y-5">
+                {group.items.map((s, si) => (
+                  <div key={s.name}>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="font-medium text-gray-200">{s.name}</span>
+                      <span className="text-sm text-gray-400">{s.level}%</span>
+                    </div>
+                    <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={inView ? { width: `${s.level}%` } : {}}
+                        transition={{ duration: 1, delay: gi * 0.2 + si * 0.1 }}
+                        className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          {techStack.map((t) => (
+            <span
+              key={t}
+              className="px-4 py-2 text-sm font-medium bg-gray-800/60 text-gray-300 rounded-full border border-gray-700 hover:border-blue-500/50 hover:text-white transition"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )
